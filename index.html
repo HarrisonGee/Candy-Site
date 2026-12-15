@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#dcecf5">
+<title>Birth Prep & Life Planner</title>
+<style>
+:root{--bg:#dcecf5;--card:rgba(255,250,251,.94);--ink:#41464a;--muted:#71808b;--accent:#a83e5c;--line:#e6d9e0;--peach:#e7a1b7;--lav:#dce8f4}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.95) 0 7%,transparent 28%),radial-gradient(ellipse at 88% 18%,rgba(214,112,151,.25) 0 8%,transparent 30%),radial-gradient(ellipse at 48% 72%,rgba(151,43,79,.13) 0 9%,transparent 32%),linear-gradient(145deg,#d7eaf5 0%,#e8e2eb 52%,#f0d9e2 100%);background-attachment:fixed;color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:28px 20px 18px;background:linear-gradient(125deg,rgba(198,225,241,.92),rgba(224,157,183,.72));backdrop-filter:blur(8px)}header small{color:#666;font-weight:650;letter-spacing:.08em;text-transform:uppercase}h1{font:500 29px/1.12 Georgia,serif;margin:8px 0}header p{margin:7px 0 0;color:#5f5b54}.header-quote{margin:12px 0 0;color:#77364d;font:italic 16px/1.45 Georgia,serif;max-width:560px}.wrap{max-width:720px;margin:auto;padding:14px 14px 100px}.tabs{display:flex;gap:7px;overflow:auto;padding:8px 6px 12px;margin:0 -6px 2px;position:sticky;top:0;background:linear-gradient(145deg,rgba(215,234,245,.78),rgba(232,216,228,.76) 52%,rgba(240,217,226,.8));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:0 0 18px 18px;z-index:3}.tab{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:10px 14px;white-space:nowrap;color:var(--ink);font-weight:600}.tab.active{background:var(--ink);color:white;border-color:var(--ink)}section{display:none}section.active{display:block}.card{background:var(--card);border:1px solid rgba(255,255,255,.82);border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 5px 20px rgba(90,111,132,.07);backdrop-filter:blur(10px)}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}.h2{font:500 23px Georgia,serif;margin:4px 0 12px}.muted{color:var(--muted);font-size:14px}.row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.time{min-width:82px;font-weight:700;font-size:14px;color:#a84c69}.row label{display:flex;gap:10px;align-items:flex-start;flex:1}.row input,.task input{accent-color:#a83e5c;width:19px;height:19px;flex:none;margin:1px 0 0}.done{text-decoration:line-through;color:#999}.pill{display:inline-block;border-radius:30px;background:#edf0e9;padding:4px 9px;font-size:12px;color:#53644d;margin:3px 4px 3px 0}.notice{background:linear-gradient(120deg,rgba(215,234,246,.88),rgba(245,218,229,.9));border:1px solid rgba(255,255,255,.75);border-radius:14px;padding:12px;font-size:14px}.task{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}h3{font-size:16px;margin:14px 0 5px}.day{font-weight:700;margin:14px 0 4px}.event{padding:10px 0;border-bottom:1px solid var(--line)}.event strong{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:rgba(224,235,244,.78);padding:12px;border-radius:13px}.stat b{font-size:20px;display:block}.btn{border:0;background:#a83e5c;color:white;padding:11px 14px;border-radius:12px;font-weight:700}.secondary{background:#eee9e1;color:var(--ink)}.progress{height:8px;background:#e6e9ef;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#a9cde3,#c85d80);width:0}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}.date{font-weight:600;color:#65765e}textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:10px;background:white;font:inherit} @media(min-width:600px){.wrap{padding-top:20px}.grid{grid-template-columns:repeat(3,1fr)}}
+
+.exercise-photo{width:100%;max-width:520px;max-height:260px;object-fit:cover;display:block;margin:8px auto 4px;border-radius:15px;background:#e7edf2}.photo-credit{font-size:11px;color:var(--muted);text-align:right;margin:0 2px 12px}.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}.photo-pair figure{margin:0;min-width:0}.photo-pair .exercise-photo{height:132px;margin:0}.photo-pair figcaption{font-size:12px;color:var(--muted);padding:3px 2px}.today-focus{display:block}.today-focus h3{margin:0 0 4px}.today-focus p{font-size:13px;margin:0;color:var(--muted)}
+.exercise-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exercise-grid .mini{background:rgba(235,241,247,.72);border-radius:14px;padding:10px}.exercise-grid strong{display:block;font-size:14px}.exercise-grid p{font-size:13px;margin:5px 0 0;color:var(--muted)}
+.pilates-item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.pilates-item:last-child{border:0}.pilates-item input{width:20px;height:20px;accent-color:#a77f95;flex:none;margin-top:2px}.pilates-item label{flex:1}.pilates-item input:checked+label{text-decoration:line-through;color:#89939b}
+.today-commitment{border-left:3px solid #a83e5c;padding:8px 10px;margin:8px 0;background:rgba(250,225,203,.52);border-radius:0 10px 10px 0}
+.affirmation-quote{margin:0 0 12px;padding:11px 14px;border-left:3px solid #a83e5c;border-radius:0 13px 13px 0;background:linear-gradient(110deg,rgba(248,222,232,.92),rgba(202,91,125,.17));color:#77364d;font:italic 15px/1.4 Georgia,serif;box-shadow:0 3px 12px rgba(95,48,68,.06)}.today-commitment strong{display:block}.soft-note{font-size:12px;color:var(--muted)}
+@media(max-width:430px){.exercise-grid{grid-template-columns:1fr 1fr}.photo-pair .exercise-photo{height:105px}}
+</style></head>
+<body><header><div class="wrap" style="padding:0 4px"><small>Your little planning space</small><h1>Birth Prep & Life Planner</h1><p>Prepare gently. Make room for real life. Follow your own rhythm, until your baby is ready ♡</p>
+<p class="header-quote">“you've always been a you've got this kinda girl and you've got this baby birthing thing!”</p></div></header>
+<div class="wrap"><nav class="tabs"><button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="week">My week</button><button class="tab" data-tab="spinning">Spinning Babies</button><button class="tab" data-tab="pilates">Pilates</button><button class="tab" data-tab="calendar">Calendar</button><button class="tab" data-tab="birth">Birth prep</button><button class="tab" data-tab="tasks">To-do</button></nav>
+<section id="today" class="active"><div class="card"><div class="eyebrow" id="todayDate">Your day</div><div class="h2">A gentle daily rhythm</div><p class="muted">Use this as a guide, not a set of deadlines. Your day can move around appointments, energy and plans.</p><div class="grid"><div class="stat"><b>7:30 am</b><span class="muted">Wake up</span></div><div class="stat"><b>10:30 pm</b><span class="muted">Bedtime</span></div><div class="stat"><b>30 min</b><span class="muted">Archie's walk</span></div></div></div>
+<div class="card"><div class="h2">Daily essentials</div><div id="dailyList"></div><p class="muted">Pelvic floor: once daily, in bed. Follow the updated frequency and technique advised by your pelvic health physio.</p><button class="btn secondary" onclick="resetChecks('daily')">Reset today's ticks</button></div>
+<div class="card"><div class="h2">Today's gentle flow</div><div id="routine"></div><div id="todayCommitments"></div><div class="notice">This page updates its date and weekday plan whenever you open it. Use it as a gentle guide, not a list of deadlines. Keep the rest spacious.</div></div>
+<div class="card"><div class="h2">Tomorrow at a glance</div><div id="tomorrowPreview"></div></div>
+<div class="card"><div class="h2">How much have I done?</div><div class="progress"><span id="dailyProgress"></span></div><p class="muted" id="progressText">0 of 5 daily habits ticked</p></div>
+</section>
+<section id="week"><div class="card"><div class="eyebrow">Repeatable weekly rhythm</div><div class="h2">Your regular commitments</div><div id="weekList"></div></div><div class="card"><div class="h2">Evening HypnoBirthing rotation</div><p class="muted">One technique is assigned to each day. Sunday alternates between the final two techniques so all of your course practices stay in the rotation.</p><div id="rotation"></div></div><div class="notice">PT and Pilates are your existing routine. If tired, unwell or uncomfortable, follow your clinician's advice rather than trying to catch up.</div></section>
+<section id="spinning">
+<div class="card"><div class="h2">Quick reference</div><p class="muted">Tick each movement as you complete it.</p><div id="spinningQuickReference"></div></div>
+<div class="card"><div class="h2">Spinning Babies Daily Stretch</div>
+<div class="day">TMG (Tight Jaw) Release</div><ol><li>Sit comfortably with your shoulders relaxed.</li><li>Let your lips gently touch, but keep your teeth slightly apart.</li><li>Place two fingers on your cheeks, just in front of your ears.</li><li>Gently massage in small circles.</li><li>Move your fingers down towards the jaw muscles (the fleshy area of your cheeks).</li><li>Continue gentle circular massage for 30–60 seconds.</li></ol>
+<div class="day">Neck Rolls (3 - 5 slow movements in each direction)</div><ol><li>Sit comfortably with your back straight and shoulders relaxed.</li><li>Slowly lower your chin towards your chest.</li><li>Gently move your head towards your right shoulder.</li><li>Bring your chin back down towards your chest.</li><li>Slowly move towards your left shoulder.</li><li>Repeat gently, moving slowly and smoothly.</li></ol>
+<div class="day">Shoulder circles and side bends (5 Each Side)</div><ol><li>Stand with your feet hip-width apart.</li><li>Keep your knees soft and your pelvis in a natural position (don't tuck your bum underneath).</li><li>Stand tall, keeping your head lifted and neck long.</li><li>Make gentle circles with both arms.</li><li>Open your arms out wide.</li><li>Take a deep breath in.</li><li>Breathe out, then lean gently to your right.</li><li>Come back upright and repeat on your left.</li></ol>
+<div class="day">Arm swings behind your back (5 - 10 reps)</div><ol><li>Stand comfortably.</li><li>Stretch both arms straight out in front of you.</li><li>Turn your hands so the backs of your hands face each other.</li><li>Gently swing your arms backwards.</li><li>Try to bring your hands together behind you.</li><li>Bring your arms back to the front.</li><li>Repeat gently.</li></ol>
+<div class="day">Clasp your hands behind your back</div><ol><li>Stand up straight.</li><li>Reach both arms behind your back.</li><li>Try to clasp your hands together.</li><li>Gently straighten your arms and lift your hands slightly away from your body.</li><li>Feel your chest opening.</li><li>Hold for a few comfortable breaths, then release.</li></ol>
+<div class="day">Reach over and behind your shoulders (hold for 10 - 20 secs each side)</div><ol><li>Lift your right arm up above your head.</li><li>Bend your elbow so your hand reaches down behind your neck.</li><li>Take your left arm behind your back, reaching upwards.</li><li>Try to touch your fingertips together.</li><li>If they don't reach, hold a towel or exercise band between your hands.</li><li>Gently pull in opposite directions to create a comfortable stretch.</li><li>Swap arms and repeat.</li></ol>
+<div class="day">Windmill (5 - 6 on each side, build to 10)</div><div class="mini"><strong>Step 1 – Get into position</strong><ol><li>Stand with your feet wider than hip-width apart.</li><li>Keep your legs straight but don't lock your knees.</li><li>Stand tall, relax your shoulders and keep your head in line with your spine.</li><li>Bend forward from your hips.</li><li>Place both hands on something in front of you</li><li>Choose a height where you can comfortably keep your back straight.</li></ol><strong>Step 2 – The windmill movement</strong><ol><li>Keep your left hand resting on the chair.</li><li>Breathe in.</li><li>Lift your right arm out sideways, then continue lifting it towards the ceiling.</li><li>Turn your head and look towards your raised hand.</li><li>Open your chest towards the right.</li><li>Breathe out as you slowly lower your right hand back onto the chair.</li><li>Repeat with your left arm.</li></ol></div>
+<div class="day">Forward Lunges (2 -3 reps each side)</div><ol><li>Stand with your feet hip-width apart.</li><li>Take a comfortable step forward with your right foot.</li><li>Bend your front knee slightly.</li><li>Keep your back leg behind you, with your heel lifted.</li><li>Gently shift your weight forwards until you feel a stretch at the front of your back hip.</li><li>Keep your upper body upright.</li><li>Hold for a few comfortable breaths.</li><li>Step back and swap legs.</li></ol>
+<div class="day">Calf Stretches (5 - 10 gentle knee bends each side)</div><div class="mini"><strong>Step 1 – Set yourself up</strong><ol><li>Roll up a towel or use a half foam roller.</li><li>Place it on the floor.</li><li>Stand with the balls of your feet on top of it.</li><li>Keep your heels resting on the floor behind it.</li></ol><p>Think: your toes and the front part of your feet are slightly elevated, but your heels stay grounded.</p><strong>Step 2 – The movement</strong><ol><li>Stand upright, holding onto a wall or sturdy chair for balance.</li><li>Keep your knees slightly bent.</li><li>Gently straighten your knees a little.</li><li>Then soften and bend them slightly again.</li><li>Keep your heels down throughout.</li><li>Repeat slowly.</li></ol><strong>Step 3 – Change feet</strong><ul><li>Start with your right foot.</li><li>Then repeat with your left foot.</li><li>Finally, try both feet together if comfortable and balanced.</li></ul></div>
+<div class="day">Squats</div><ol><li>Stand with your feet about hip-width apart.</li><li>Point your toes forwards.</li><li>Keep your feet completely flat on the floor.</li><li>Slowly bend your knees and lower your bottom towards the floor.</li><li>Imagine you're sitting back into an invisible chair.</li><li>Let your bottom move backwards rather than tucking your pelvis underneath.</li><li>Keep your heels down.</li><li>Lower yourself only as far as feels comfortable.</li><li>Push through your feet to stand back up.</li></ol>
+<div class="day">Kneeling Psoas Stretch (3 mins each side)</div><ol><li>Kneel on one knee with your other foot flat on the floor in front of you.</li><li>Keep your front knee directly above your ankle.</li><li>Gently squeeze your bottom muscles and tuck your tailbone underneath.</li><li>Slowly move both hips forward together.</li><li>You should feel a gentle stretch at the front of your hip and thigh on the kneeling side.</li><li>Hold briefly, then relax.</li></ol>
+<div class="day">Seated Hip Opener (Chair Version)</div><ol><li>Sit upright on a sturdy chair with both feet flat on the floor.</li><li>Lift your right foot and rest your right ankle on top of your left knee.</li><li>Let your right knee gently fall out to the side.</li><li>Keep your back straight and slowly lean forward from your hips.</li><li>You should feel a gentle stretch in your right hip and bottom.</li><li>Take a few slow breaths.</li><li>Sit upright again and carefully lower your foot.</li><li>Repeat on the other side.</li></ol>
+<div class="day">Pelvic Tilts (Cat-Cow) (20 - 40 reps, approx 2 - 3 mins)</div><ol><li>Get onto your hands and knees on a comfortable mat or soft surface.</li><li>Keep your hands directly underneath your shoulders.</li><li>Keep your knees underneath your hips, slightly apart.</li><li>Start with your back flat and your head relaxed.</li><li>Slowly round your lower back upwards towards the ceiling (like a cat stretching).</li><li>Gently return your back to its flat, neutral position.</li><li>Repeat slowly, moving with your breathing.</li></ol><div class="photo-pair"><figure></figure><figure></figure></div>
+<div class="day">Ball Squeeze (5 reps in each position)</div><div class="mini"><strong>Step 1 – Ball between your knees</strong><ol><li>Sit comfortably upright on a chair with your feet flat on the floor.</li><li>Place the ball between your knees.</li><li>As you breathe out, gently squeeze your knees together against the ball.</li><li>As you breathe in, relax your legs without letting the ball fall.</li><li>Repeat 5 times.</li></ol><strong>Step 2 – Ball between your thighs</strong><ol><li>Move the ball higher up, between your inner thighs.</li><li>Breathe out and gently squeeze the ball.</li><li>Relax as you breathe in.</li><li>Repeat 5 times.</li></ol><strong>Step 3 – Repeat with three foot positions</strong><p>Repeat both sets of squeezes (5 knee squeezes and 5 thigh squeezes) with each of these foot positions:</p><ol><li>Feet parallel: Feet flat, toes pointing forwards.</li><li>Toes turned out: Heels together, toes pointing outwards.</li><li>Toes turned in: Toes together, heels apart.</li></ol></div></div>
+<div class="card"><div class="h2">Spinning Babies Daily Activities</div><div class="day">Walk every day (with Archie)</div><div class="day">Forward-Leaning Inversion (30 secs only) not to be done alone</div><ol><li>Kneel on a firm, stable surface such as a bed or couch, close to the edge.</li><li>Have someone nearby to help you, especially the first few times.</li><li>Carefully lower your hands onto the floor, keeping your knees on the surface.</li><li>Let your head hang freely and relax your neck.</li><li>Hold briefly, then carefully bring yourself back up to kneeling.</li><li>Take a moment before standing up.</li></ol>
+<div class="day">Maternal Positioning</div><ul><li>When sitting: Keep your knees lower than your hips.</li><li>Keep your belly forward: Let your belly hang naturally rather than leaning backwards.</li><li>When standing and walking: Allow your lower back to gently curve forward rather than tucking your pelvis underneath.</li><li>On a chair: Try sitting backwards on a kitchen chair, leaning forward onto the backrest.</li><li>On an exercise ball: Make sure your hips are higher than your knees.</li><li>Sit upright: Lean slightly forward onto your sitting bones rather than slumping backwards onto your tailbone.</li></ul></div>
+</section>
+<section id="pilates"><div class="card"><div class="eyebrow">Your home reformer sessions</div><div class="h2">Pilates reference</div><p class="muted">Your exercise list, kept here so you can check it without leaving the planner. Follow your Pilates instructor/physio's pregnancy modifications and spring settings. Skip anything that doesn't feel right.</p></div>
+<div class="card"><div class="day">Monday · Pilates</div><p class="muted">G = green · GG = green + green · GY = green + yellow · RGY = red + green + yellow (as written in your notes).</p><div id="mondayPilates"></div></div>
+<div class="card"><div class="day">Thursday · Pilates</div><p class="muted">Spring colours are recorded exactly as supplied.</p><div id="thursdayPilates"></div></div>
+<div class="notice">These are your recorded session notes, not a recommendation to complete every movement unchanged during pregnancy. Your instructor/physio should confirm the exercises, spring settings, range and any modifications for your current stage.</div></section>
+<section id="calendar"><div class="card"><div class="eyebrow">December 2026 – January 2027</div><div class="h2">Your known plans</div><p class="muted">Dates are based on the details you've shared. Items marked tentative still need confirming.</p><div id="events"></div></div><div class="card"><div class="h2">February at a glance</div><div class="event"><strong>6–7 February</strong>Chinese New Year weekend plans (you mentioned the weekend; 2027 Lunar New Year is 6 February).</div><div class="event"><strong>From mid-February onwards</strong>Keep commitments light, leave room for rest and follow your own pace. Your daily and weekly birth-prep rhythm is designed to continue for as long as you want it to — there is no finish date built into this program. Your baby gets to choose when they are ready.</div></div></section>
+<section id="birth"><div class="card"><div class="eyebrow">Daily anchor</div><div class="h2">Relaxation practice</div><div class="task"><input type="checkbox" data-key="rainbow"><label>Alternate Progressive Relaxation and Disappearing Letters (10 minutes), then Rainbow Relaxation (24 minutes) · 34 minutes total</label></div><div class="task"><input type="checkbox" data-key="facial"><label>Facial relaxation at the start of each relaxation</label></div></div>
+<div class="card"><div class="eyebrow">Little-and-often practice</div><div class="h2">Breathing exercises</div><p class="muted">No set time needed. Sprinkle these through the day so the patterns become familiar. Keep the breaths comfortable and never force or hold your breath.</p>
+<div class="task"><label><strong>Calm Breathing</strong><br>Gently breathe in for 4 seconds, then breathe out for 6–8 seconds. Let the exhale be soft and unhurried.</label></div>
+<div class="task"><label><strong>Surge Breathing</strong><br>Breathe in for 12 seconds and out for 12 seconds, at a comfortable pace. If 12 seconds feels too long, shorten the count rather than straining.</label></div>
+<div class="task"><label><strong>Birth Breathing</strong><br>Take a big, comfortable breath in and a slow breath out. Practise noticing the pelvic floor softening and the downward/bearing-down sensation, following the technique taught in your class. You mentioned practising this on the toilet; keep it as gentle awareness only—do not strain or deliberately push.</label></div>
+<p class="muted">If you feel light-headed, breathless or uncomfortable, return to normal breathing. Follow your HypnoBirthing instructor and maternity team's guidance.</p></div>
+<div class="card"><div class="eyebrow">From 35 weeks</div><div class="h2">Perineal preparation</div><p class="muted">Starting from your estimated 35-week point (24 January), add a 15-minute session every second day. Choose perineal massage or Epi-No only if your midwife/obstetrician confirms it is suitable and shows you how to use it.</p><div id="perinealPrep"></div><p class="muted">Keep it gentle and comfortable. Do not push through pain; stop if uncomfortable and check with your maternity team if you have any concerns.</p></div>
+<div class="card"><div class="h2">Techniques to rotate</div><p class="muted">Tick when practised. Untick if you want to track a fresh round.</p><div id="techniques"></div></div>
+<div class="card"><div class="h2">Partner practice</div><div id="partner"></div></div><div class="card"><div class="h2">Book & birth preferences</div><div id="reading"></div></div><div class="notice">Use your course's instructions and your maternity/physio team's advice. The goal is familiarity and confidence, not perfect completion.</div></section>
+<section id="tasks"><div class="card"><div class="h2">Preparation projects</div><p class="muted">Add things as you think of them, then tick them off as you go.</p><form id="addProjectForm" class="project-add" onsubmit="addPreparationProject(event)"><input id="newProject" type="text" placeholder="Add a preparation project..." aria-label="New preparation project"><button class="btn" type="submit">Add</button></form><div id="projects"></div></div><div class="card"><div class="h2">A reminder</div><p>You are allowed to have days where the only things you do are eat, rest, walk Archie and enjoy your life. No catching up required.</p></div></section>
+<div class="footer">Made for your phone · Your ticks are stored on this device in this browser.</div></div>
+<script>
+const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
+function key(k){return 'birthplanner_'+k}function saved(k){return JSON.parse(localStorage.getItem(key(k))||'{}')}function setCheck(el,k){let o=saved('checks');o[k]=el.checked;localStorage.setItem(key('checks'),JSON.stringify(o));updateProgress()}function checkRow(id,text,group='checks'){let o=saved(group);return `<div class="task"><input type="checkbox" data-group="${group}" data-id="${id}" ${o[id]?'checked':''}><label class="${o[id]?'done':''}">${text}</label></div>`}
+const today=new Date();
+const dateKey=localDateString(today);
+const weekday=today.getDay();
+const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const relaxationDay=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000);
+const relaxationStarter=relaxationDay%2===0?'Progressive Relaxation':'Disappearing Letters';
+const daily=[['pf1','Pelvic floor · once daily, in bed'],['walk','Walk Archie · about 30 minutes'],['spinning','Spinning Babies Daily Stretch · full sequence'],['rainbow',`Rainbow Relaxation · 34 minutes including ${relaxationStarter}`],['breathing','Breathing practice · weave the three techniques through the day']];
+$('#dailyList').innerHTML=daily.map(x=>checkRow(x[0],x[1],'daily_'+dateKey)).join('');
+const baseFlow=[['7:30 am','Wake up, breakfast, supplements, shower and get dressed'],['8:45 am','Spinning Babies Daily Stretch · complete the full sequence'],['9:45 am','Walk Archie · around 30 minutes'],['10:30 am','One flexible task, appointment or audiobook'],['12:00 pm','Lunch'],['1:00 pm',`${relaxationStarter} (10 min), then Rainbow Relaxation (24 min) · 34 minutes total, then rest`],['Afternoon','Free time, errands, friends or a nap'],['7:00 pm','Dinner, gentle wind-down and partner practice if planned'],['In bed','Pelvic floor · once daily, following your physio’s updated advice'],['10:30 pm','Bed']];
+function localDateString(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const oneOff={
+'2026-12-15':['9:00 am · Car service; collect car before class'],
+'2026-12-17':['7:00 pm · Avengers movie; Wes arrives in town'],
+'2026-12-18':['11:30 am · Doctor appointment','Evening · Mum visits to help with nursery setup'],
+'2026-12-19':['Nursery / curtain project block if you feel like it; catch up with Wes'],
+'2026-12-21':['Possible family dinner'],
+'2026-12-24':['Christmas Eve · likely busy; no homework expectation'],
+'2026-12-25':['Christmas Day'],
+'2026-12-26':['Beach with Wes'],
+'2026-12-27':['Your birthday'],
+'2027-01-14':['Maternity tour; Georgia may arrive around this date'],
+'2027-01-17':['Wes in town / catch-up'],
+'2027-01-18':['Sister’s birthday'],
+'2027-01-21':['Possible family dinner (confirm)'],
+'2027-01-23':['Baby shower'],
+'2027-01-24':['Georgia expected to leave'],
+'2027-01-26':['Beach with Wes'],
+'2027-01-27':['Your birthday'],
+'2027-01-30':['Birthday party']
+};
+const commitments=[];
+if(weekday===1) commitments.push('Home Pilates · Monday session in the evening');
+if(weekday===4) commitments.push('Home Pilates · Thursday session in the evening');
+if(weekday===3) commitments.push('PT · Wednesday at 12:00 pm · 45 minutes');
+if(weekday===0) commitments.push('PT · Sunday at 10:00 am · 45 minutes');
+if(weekday===2 && ['2026-12-15','2026-12-22'].includes(dateKey)) commitments.push('HypnoBirthing class · 6:30 pm');
+if(oneOff[dateKey]) commitments.push(...oneOff[dateKey]);
+$('#todayCommitments').innerHTML=`<div class="day">Today’s plans · ${dayNames[weekday]}</div>`+(commitments.length?commitments.map(x=>`<div class="today-commitment">${x}</div>`).join(''):'<p class="muted">No extra plans recorded today. Keep this space flexible.</p>');
+let flow=[...baseFlow];
+function moveLunchAfterMiddayCommitment(items){
+  let latestEnd=0;
+  for(const item of items){
+    const m=String(item).match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);
+    if(!m) continue;
+    let h=Number(m[1])%12+(m[3].toLowerCase()==='pm'?12:0), mins=h*60+Number(m[2]||0);
+    if(mins>=11*60+30 && mins<=13*60) latestEnd=Math.max(latestEnd,mins+(String(item).includes('PT')?45:30));
+  }
+  if(latestEnd){const lunch=flow.find(x=>x[1]==='Lunch');if(lunch) lunch[0]=formatClock(latestEnd+5);}
+}
+function formatClock(mins){let h=Math.floor(mins/60),m=mins%60,ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`;}
+if(weekday===3) flow.push(['12:00 pm','PT · 45 minutes']);
+if(weekday===0) flow.push(['10:00 am','PT · 45 minutes']);
+if(weekday===1) flow.push(['7:00 pm','Home Pilates · Monday session']);
+if(weekday===4) flow.push(['7:00 pm','Home Pilates · Thursday session']);
+if(weekday===2 && ['2026-12-15','2026-12-22'].includes(dateKey)) flow.push(['6:30 pm','HypnoBirthing class']);
+if(dateKey==='2026-12-18') flow.push(['11:30 am','Doctor appointment']);
+moveLunchAfterMiddayCommitment([...(oneOff[dateKey]||[]),...(weekday===3?['12:00 pm PT']:[])]);
+const hypnoTechniques=['Depthometer','Glove Relaxation','HypnoBirthing Control Valve','Birth Companions Deepening','Ultimate Depth Practice','Birth Colour','Opening Blossom','Blue Satin Ribbons'];
+const dayTechnique={1:'Depthometer',2:'Glove Relaxation',3:'HypnoBirthing Control Valve',4:'Opening Blossom',5:'Birth Colour',6:'Blue Satin Ribbons'};
+const weekNumber=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2020,0,1))/(7*86400000));
+const sundayTechnique=weekNumber%2===0?'Birth Companions Deepening':'Ultimate Depth Practice';
+const todaysTechnique=weekday===0?sundayTechnique:dayTechnique[weekday];
+const hypnoTimeOverrides={'2026-12-15':'5:00 pm','2026-12-17':'5:00 pm','2026-12-18':'5:00 pm','2026-12-19':'5:00 pm','2026-12-21':'5:00 pm','2026-12-22':'5:00 pm','2026-12-24':'4:30 pm','2026-12-25':'4:30 pm','2026-12-26':'4:30 pm','2026-12-27':'4:30 pm','2027-01-14':'5:00 pm','2027-01-17':'5:00 pm','2027-01-18':'5:00 pm','2027-01-21':'5:00 pm','2027-01-23':'4:30 pm','2027-01-26':'5:00 pm','2027-01-27':'4:30 pm','2027-01-30':'4:00 pm'};
+const hypnoTime=hypnoTimeOverrides[dateKey]||(weekday===2&&['2026-12-15','2026-12-22'].includes(dateKey)?'5:00 pm':'8:00 pm');
+// Perineal preparation starts from the estimated 35-week point, then alternates every other day.
+const perinealStart=new Date(2027,0,24);
+const perinealToday=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+const perinealDays=Math.floor((perinealToday-perinealStart)/86400000);
+const perinealDue=perinealDays>=0 && perinealDays%2===0;
+if(perinealDue){
+  $('#perinealPrep').innerHTML=checkRow('perineal_'+dateKey,'Today · around 15 minutes (massage or Epi-No)','perineal_'+dateKey);
+} else if(perinealDays>=0){
+  $('#perinealPrep').innerHTML='<p class="muted">Rest day today. Your next session is due tomorrow.</p>';
+} else {
+  $('#perinealPrep').innerHTML='<p class="muted">This reminder will become active from 24 January, then appear every second day.</p>';
+}
+// A short preview of tomorrow's specific plans and any adjusted practice timing.
+const tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);
+const tomorrowKey=localDateString(tomorrow);
+const tomorrowWeekday=tomorrow.getDay();
+const tomorrowItems=[];
+function addTomorrowItem(time,activity){tomorrowItems.push({time,activity});}
+if(tomorrowWeekday===1) addTomorrowItem('7:00 pm','Home Pilates');
+if(tomorrowWeekday===4) addTomorrowItem('7:00 pm','Home Pilates');
+if(tomorrowWeekday===3) addTomorrowItem('12:00 pm','PT · 45 minutes');
+if(tomorrowWeekday===0) addTomorrowItem('10:00 am','PT · 45 minutes');
+if(tomorrowWeekday===2 && ['2026-12-15','2026-12-22'].includes(tomorrowKey)) addTomorrowItem('6:30 pm','HypnoBirthing class');
+// Convert calendar notes into separate time/activity rows wherever a time is known.
+function addCalendarPreview(note){
+  const match=note.match(/^(\d{1,2}(?::\d{2})?\s*(?:am|pm))\s*[·,;:]?\s*(.*)$/i);
+  if(match){addTomorrowItem(match[1].replace(/\s+/g,' ').toLowerCase(),match[2]);return;}
+  const evening=note.match(/^Evening\s*[·:]\s*(.*)$/i);
+  if(evening){addTomorrowItem('Evening',evening[1]);return;}
+  addTomorrowItem('',note);
+}
+if(oneOff[tomorrowKey]) oneOff[tomorrowKey].forEach(addCalendarPreview);
+const tomorrowOverride=hypnoTimeOverrides[tomorrowKey];
+if(tomorrowOverride) addTomorrowItem(tomorrowOverride,'HypnoBirthing practice · moved earlier (instead of the usual evening time)');
+function previewMinutes(item){
+  const match=item.time.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i);
+  if(match){let hour=Number(match[1])%12;if(match[3].toLowerCase()==='pm')hour+=12;return hour*60+Number(match[2]||0)}
+  if(/^morning$/i.test(item.time)) return 8*60;
+  if(/^afternoon$/i.test(item.time)) return 13*60;
+  if(/^evening$/i.test(item.time)) return 18*60;
+  return 24*60;
+}
+tomorrowItems.sort((a,b)=>previewMinutes(a)-previewMinutes(b));
+$('#tomorrowPreview').innerHTML='<div class="eyebrow">'+tomorrow.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})+'</div>'+(tomorrowItems.length?tomorrowItems.map(x=>'<div class="row"><div class="time">'+(x.time||'Flexible')+'</div><div>'+x.activity+'</div></div>').join(''):'<p class="muted">Nothing extra recorded — just your usual gentle daily rhythm.</p>');
+flow.push([hypnoTime,`HypnoBirthing practice · ${todaysTechnique}`]);
+flow.sort((a,b)=>{const mins=t=>{const m=t.match(/^(\d{1,2}):(\d{2})\s*(am|pm)$/i);if(!m)return ({'Morning':500,'Afternoon':900,'Evening':1100,'In bed':1300,'10:30 pm':1350}[t]??1000);let h=+m[1]%12+(m[3].toLowerCase()==='pm'?12:0);return h*60+(+m[2])};return mins(a[0])-mins(b[0])});
+$('#routine').innerHTML=flow.map(x=>`<div class="row"><div class="time">${x[0]}</div><div>${x[1]}</div></div>`).join('');
+$('#todayDate').textContent=today.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const week=[['Monday','Pilates · every Monday evening','Depthometer'],['Tuesday','HypnoBirthing class at 6:30 pm on 15 & 22 Dec; otherwise regular evening practice','Glove Relaxation'],['Wednesday','PT · every Wednesday at 12:00 pm · 45 min','HypnoBirthing Control Valve'],['Thursday','Pilates · every Thursday evening','Opening Blossom'],['Friday','No fixed training','Birth Colour'],['Saturday','Keep flexible for friends and family','Blue Satin Ribbons'],['Sunday','PT · every Sunday at 10:00 am · 45 min','Birth Companions Deepening / Ultimate Depth Practice (alternate weekly)']];
+$('#weekList').innerHTML=week.map(x=>`<div class="event"><strong>${x[0]}</strong>${x[1]}<div class="muted">Evening practice: ${x[2]}</div></div>`).join('');
+const mondayMoves=[
+['6 × Wheelbarrow','G'],['6 × Kneeling chariots · hands facing forward','G'],['6 × Kneeling chariots · hands facing backwards','G'],['6 × Kneeling front raises · facing the bar, pulling weights forwards like a reverse chariot','G'],['12 × Splits with dumbbells · each leg','GG'],['12 × Skaters with dumbbells · each leg','GG'],['12 × Squats with dumbbells · each leg','GG'],['12 × Scooters / lunges off the side of the reformer · each leg','GG'],['6 × Hands in straps · triceps','GY'],['6 × Hands in straps · lateral arm pulls','GY'],['6 × Bridges · up, down, up; push reformer out, return, lower bum','RGY'],['6 × Single-leg bridge version · only if hip/back feels comfortable','RGY']
+];
+const thursdayMoves=[
+['12 × Light spring splits','Y'],['6 × Reverse abs · core focus','G'],['6 × Reverse abs · arms focus','G'],['12 × Side-lying glutes on bar · foot up (first set)','RGY'],['12 × Side-lying glutes on bar · foot up (second set)','RGY'],['12 × Side-lying glutes in strap · knee tuck','GY'],['12 × Side-lying glutes in strap · scissor','GY'],['12 × Side-lying glutes in strap · sweep','GY'],['12 × Side-lying glutes in strap · circles','GY'],['12 × Side-lying glutes in strap · clams','GY'],['12 × Woodchop','G'],['12 × Hip flexor and hamstring stretch','GY']
+];
+function renderPilates(id,moves,session){const group='pilates_'+session+'_'+dateKey;document.getElementById(id).innerHTML=moves.map((m,i)=>{const savedState=saved(group);const checked=savedState['move'+i]?'checked':'';return `<div class="pilates-item"><input type="checkbox" id="${session}_${i}" data-pilates-group="${group}" data-pilates-id="move${i}" ${checked}><label for="${session}_${i}">${m[0]} <span class="pill">${m[1]} spring${m[1].length>1?'s':''}</span></label></div>`}).join('')}
+const spinningQuickMoves=[
+'TMG (Tight Jaw) Release',
+'Neck Rolls (3 - 5 slow movements in each direction)',
+'Shoulder circles and side bends (5 Each Side)',
+'Arm swings behind your back (5 - 10 reps)',
+'Clasp your hands behind your back',
+'Reach over and behind your shoulders (hold for 10 - 20 secs each side)',
+'Windmill (5 - 6 on each side, build to 10)',
+'Forward Lunges (2 -3 reps each side)',
+'Calf Stretches (5 - 10 gentle knee bends each side)',
+'Squats',
+'Kneeling Psoas Stretch (3 mins each side)',
+'Seated Hip Opener (Chair Version)',
+'Pelvic Tilts (Cat-Cow) (20 - 40 reps, approx 2 - 3 mins)',
+'Ball Squeeze (5 reps in each position)'
+];
+const spinningGroup='spinning_'+dateKey;
+$('#spinningQuickReference').innerHTML=spinningQuickMoves.map((move,i)=>{
+  const state=saved(spinningGroup);
+  const checked=state['move'+i]?'checked':'';
+  return `<div class="pilates-item"><input type="checkbox" id="spinning_${i}" data-pilates-group="${spinningGroup}" data-pilates-id="move${i}" ${checked}><label for="spinning_${i}">${move}</label></div>`;
+}).join('');
+renderPilates('mondayPilates',mondayMoves,'monday');
+renderPilates('thursdayPilates',thursdayMoves,'thursday');
+
+$('#rotation').innerHTML=hypnoTechniques.map((x,i)=>checkRow('rotation'+i,x,'tech')).join('');
+const events=[['Tue 15 Dec','9:00am car service; collect car before class; 6:30pm HypnoBirthing class'],['Wed 16 Dec','12:00pm PT'],['Thu 17 Dec','7:00pm Avengers movie; Wes arrives in town'],['Fri 18 Dec','11:30am doctor; mum visits in the evening to help with nursery setup'],['Sat 19 Dec','Suggested curtain / nursery project block; catch up with Wes'],['Sun 20 Dec','10:00am PT'],['Mon 21 Dec','Harry’s great-grandmother’s death anniversary; possible dinner; Pilates'],['Tue 22 Dec','6:30pm final HypnoBirthing class'],['Wed 23 Dec','12:00pm PT'],['Thu 24 Dec','Christmas Eve – likely busy; no homework expectation'],['Fri 25 Dec','Christmas Day'],['Sat 26 Dec','Beach with Wes'],['Sun 27 Dec','Your birthday; PT 10:00am if practical'],['28 Dec–3 Jan','Possible visit to your dad for a few days; New Year’s Eve in Port Fairy; travel dates to confirm'],['Mon 4–Tue 5 Jan','VCA video shoot'],['Early January','Maternity photoshoot – date to be confirmed'],['Thu 14 Jan','Maternity tour; Georgia may arrive around this date'],['Sun 17 Jan','10:00am PT; Wes in town / catch-up'],['Mon 18 Jan','Sister’s birthday; Pilates if practical'],['Wed 20 Jan','12:00pm PT'],['Thu 21 Jan','Possible family dinner for Harry’s great-grandmother’s anniversary (confirm)'],['Sat 23 Jan','Baby shower'],['Sun 24 Jan','Georgia expected to leave; 10:00am PT'],['Tue 26 Jan','Beach with Wes'],['Wed 27 Jan','Your birthday'],['Sat 30 Jan','Birthday party'],['Sun 31 Jan','10:00am PT; recovery']];
+$('#events').innerHTML=events.map(x=>`<div class="event"><strong>${x[0]}</strong>${x[1]}</div>`).join('');
+$('#techniques').innerHTML=hypnoTechniques.map((x,i)=>checkRow('t'+i,x,'techdone')).join('');
+$('#partner').innerHTML=[['partner1','Birth companion reads Rainbow Relaxation'],['partner2','Birth Companions Reading to Mum'],['massage','5-minute light-touch massage']].map(x=>checkRow(x[0],x[1],'partner')).join('');
+$('#reading').innerHTML=[['book','Listen to the HypnoBirthing audiobook + affirmation audio'],['prefs1','Draft birth preferences · 30 min'],['prefs2','Review birth preferences with birth companion']].map(x=>checkRow(x[0],x[1],'reading')).join('');
+const projects=[['curtains','Put up nursery curtains (allow a few hours)'],['nursery','Set up baby room with Mum'],['prefs','Write and refine birth preferences'],['audio','Continue HypnoBirthing audiobook (currently around page 130)'],['tour','Attend maternity tour · 14 January'],['photo','Book/confirm maternity photoshoot in early January'],['bag','Check practical birth preparations and hospital bag by end of January']];
+function escapeProjectText(value){return value.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));}
+function renderProjects(){
+  const custom=JSON.parse(localStorage.getItem(key('customProjects'))||'[]');
+  const all=projects.concat(custom.map((text,i)=>['custom_'+i,text]));
+  $('#projects').innerHTML=all.map(x=>checkRow(x[0],escapeProjectText(x[1]),'projects')).join('');
+}
+function addPreparationProject(event){
+  event.preventDefault();
+  const field=$('#newProject'),value=field.value.trim();
+  if(!value)return;
+  const custom=JSON.parse(localStorage.getItem(key('customProjects'))||'[]');
+  custom.push(value);
+  localStorage.setItem(key('customProjects'),JSON.stringify(custom));
+  renderProjects();
+  const added=$(`#projects input[data-id="custom_${custom.length-1}"]`);
+  if(added) added.addEventListener('change',()=>{const o=saved('projects');o[added.dataset.id]=added.checked;localStorage.setItem(key('projects'),JSON.stringify(o));added.nextElementSibling.classList.toggle('done',added.checked);});
+  field.value='';
+}
+renderProjects();
+$$('input[type=checkbox]:not([data-pilates-group])').forEach(el=>{el.addEventListener('change',()=>{let g=el.dataset.group,id=el.dataset.id,o=saved(g);o[id]=el.checked;localStorage.setItem(key(g),JSON.stringify(o));el.nextElementSibling.classList.toggle('done',el.checked);updateProgress()})});
+$$('input[data-pilates-group]').forEach(el=>el.addEventListener('change',()=>{const g=el.dataset.pilatesGroup,o=saved(g);o[el.dataset.pilatesId]=el.checked;localStorage.setItem(key(g),JSON.stringify(o))}));
+function updateProgress(){let o=saved('daily_'+dateKey),n=daily.filter(x=>o[x[0]]).length;$('#dailyProgress').style.width=(n/daily.length*100)+'%';$('#progressText').textContent=`${n} of ${daily.length} daily habits ticked`}
+function resetChecks(g){const actual=g==='daily'?'daily_'+dateKey:g;localStorage.removeItem(key(actual));$$(`input[data-group="${actual}"]`).forEach(e=>{e.checked=false;e.nextElementSibling.classList.remove('done')});updateProgress()}
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));$$('section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
+updateProgress();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const now=new Date();if(localDateString(now)!==dateKey) location.reload()}});
+
+</script></body></html>
